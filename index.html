@@ -10,7 +10,6 @@
 <meta name="manifest" content='data:application/manifest+json,{"name":"Amy 个人工作台","short_name":"Amy台","start_url":".","display":"standalone","background_color":"#eef1f7","theme_color":"#4f7cff","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%234f7cff%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27white%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Amy 个人工作台</title>
 <style>
   :root{
@@ -187,14 +186,6 @@
   .exp-list .del{margin-left:auto;color:var(--sub);cursor:pointer;transition:.2s var(--ease)}
   .exp-list .del:hover{color:var(--rose)}
 
-  /* travel */
-  #map{width:100%;height:250px;border-radius:13px;border:1px solid var(--line);margin-bottom:10px;background:#eef2f6;z-index:0}
-  .travel-hint{font-size:11px;color:var(--sub);margin-bottom:10px;line-height:1.55;background:var(--accent-soft);border-radius:11px;padding:9px 11px}
-  .place-list{list-style:none;font-size:12.5px;max-height:120px;overflow:auto}
-  .place-list li{display:flex;align-items:center;gap:7px;padding:7px 2px;border-bottom:1px solid var(--line)}
-  .place-list .del{margin-left:auto;color:var(--sub);cursor:pointer;transition:.2s var(--ease)}
-  .place-list .del:hover{color:var(--rose)}
-
   /* news */
   .news-frame{border:1px solid var(--line);border-radius:13px;overflow:hidden;height:390px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.01)}
   .news-frame iframe{width:100%;height:100%;border:none}
@@ -300,14 +291,6 @@
     <ul class="exp-list" id="expList"></ul>
   </div>
 
-  <!-- 旅行 -->
-  <div class="card rose">
-    <h2><span class="ch-ico">✈️</span> 旅行 · 去过的地方</h2>
-    <div id="map"></div>
-    <div class="travel-hint">📍 在地图上点一下即可标记一个去过的地方（双击缩放）。数据存本地。<br>⚠️ 网页无法读取苹果相册，自动同步照片需走 iOS 快捷指令（后期可加）。</div>
-    <ul class="place-list" id="placeList"></ul>
-  </div>
-
   <!-- 每日行业资讯 -->
   <div class="card teal span2">
     <h2><span class="ch-ico">📰</span> 每日行业资讯</h2>
@@ -327,7 +310,6 @@
   Mac 与 iPhone 为不同浏览器，数据暂不自动互相同步
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* ===== 每日资讯：固定文档 URL（自动化每日更新此文档即自动跟随） ===== */
 const NEWS_DOC_URL = "https://docs.qq.com/doc/DYk1oa0hwb0tCa01Q?_fid=bMhkHpoKBkMP";
@@ -487,41 +469,6 @@ document.getElementById('expAdd').onclick=()=>{
   if(!amt)return;const list=loadExp();list.push({ts:Date.now(),amt,cat,note});saveExp(list);
   document.getElementById('expAmt').value='';document.getElementById('expNote').value='';renderExp();updateGlance();
 };
-
-/* ===== 旅行地图 ===== */
-const placeKey='amy_places';
-const loadPlaces=()=>{try{return JSON.parse(LS(placeKey))||[]}catch(e){return[]}};
-const savePlaces=a=>LS(placeKey,JSON.stringify(a));
-let map,markerLayer;
-function initMap(){
-  try{
-    map=L.map('map',{zoomControl:true}).setView([30,110],3);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
-    markerLayer=L.layerGroup().addTo(map);
-    map.on('click',e=>{
-      const name=prompt('标记这个地方叫什么？');
-      if(!name)return;
-      const list=loadPlaces();list.push({name,lat:e.latlng.lat,lng:e.latlng.lng});savePlaces(list);drawPlaces();
-    });
-    drawPlaces();
-  }catch(err){document.getElementById('map').innerHTML='<div style="padding:20px;color:var(--sub);font-size:13px">地图需要联网加载，当前无法显示。旅行记录仍可手动添加。</div>';}
-}
-function drawPlaces(){
-  if(!map)return;markerLayer.clearLayers();
-  loadPlaces().forEach(p=>{if(p.lat)L.marker([p.lat,p.lng]).addTo(markerLayer).bindPopup(p.name);});
-  renderPlaceList();
-}
-function renderPlaceList(){
-  const list=loadPlaces(),ul=document.getElementById('placeList');ul.innerHTML='';
-  if(!list.length){ul.innerHTML='<li style="color:var(--sub)">还没有标记，去地图上点一下吧 ✦</li>';return;}
-  list.forEach((p,i)=>{
-    const li=document.createElement('li');
-    li.innerHTML=`<span>📍 ${p.name}</span><span class="del">×</span>`;
-    li.querySelector('.del').onclick=()=>{list.splice(i,1);savePlaces(list);drawPlaces();};
-    ul.appendChild(li);
-  });
-}
-initMap();
 
 /* ===== 初始化 ===== */
 renderTodos();renderEn();renderExp();updateGlance();renderCal();renderEvt();
