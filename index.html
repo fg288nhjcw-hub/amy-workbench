@@ -159,18 +159,23 @@
   .todo-list .del{margin-left:auto;color:var(--sub);cursor:pointer;font-size:18px;padding:0 4px;transition:.2s var(--ease)}
   .todo-list .del:hover{color:var(--rose)}
 
-  /* english */
-  .en-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:11px}
-  .en-row label{font-size:12px;color:var(--sub)}
-  .en-row .ibase{padding:8px 10px}
-  .en-stat{display:flex;gap:11px;margin-bottom:11px}
-  .en-stat .box{flex:1;background:var(--accent-soft);border-radius:13px;padding:11px;text-align:center}
-  .en-stat .box .n{font-size:22px;font-weight:800;color:var(--accent)}
-  .en-stat .box .l{font-size:11px;color:var(--sub);margin-top:1px}
-  .en-log{list-style:none;max-height:130px;overflow:auto;font-size:12.5px}
-  .en-log li{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line);gap:8px}
-  .en-log li .x{color:var(--sub);cursor:pointer;transition:.2s var(--ease)}
-  .en-log li .x:hover{color:var(--rose)}
+  /* reading */
+  .read-open{display:block;text-align:center;background:linear-gradient(135deg,var(--purple),#a98bf5);color:#fff;font-weight:700;font-size:13.5px;padding:11px;border-radius:var(--r-sm);margin-bottom:13px;transition:.25s var(--ease)}
+  .read-open:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .read-add{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+  .read-add .ibase{width:100%}
+  .read-list{list-style:none;margin-top:4px}
+  .read-list li{display:flex;align-items:flex-start;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+  .read-list li:last-child{border-bottom:none}
+  .read-list .bk{flex:1;min-width:0}
+  .read-list .bt{font-weight:800;font-size:13.5px;line-height:1.35;word-break:break-word}
+  .read-list .ba{font-size:11.5px;color:var(--sub);margin-top:1px}
+  .read-list .bp{display:inline-block;font-size:11px;color:var(--purple);background:var(--accent-soft);border-radius:7px;padding:2px 8px;margin-top:6px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .read-list .bk-actions{display:flex;flex-direction:column;gap:7px;align-items:flex-end;flex:0 0 auto}
+  .read-list .go{font-size:11.5px;color:var(--purple);cursor:pointer;font-weight:700;white-space:nowrap}
+  .read-list .go:hover{text-decoration:underline}
+  .read-list .del{color:var(--sub);cursor:pointer;font-size:18px;line-height:1;padding:0 2px;transition:.2s var(--ease)}
+  .read-list .del:hover{color:var(--rose)}
 
   /* expense */
   .exp-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
@@ -242,7 +247,7 @@
 <!-- ===== Glance ===== -->
 <div class="glance">
   <div class="g todo"><div class="v" id="glTodo">0</div><div class="l">今日待办（未完成）</div></div>
-  <div class="g streak"><div class="v" id="glStreak">0</div><div class="l">打卡连续天数</div></div>
+  <div class="g streak"><div class="v" id="glStreak">0</div><div class="l">在读（本）</div></div>
   <div class="g cost"><div class="v" id="glCost">¥0</div><div class="l">本月支出</div></div>
 </div>
 
@@ -281,24 +286,21 @@
     <ul class="todo-list" id="todoList"></ul>
   </div>
 
-  <!-- 英语打卡 -->
+  <!-- 阅读 -->
   <div class="card purple">
-    <h2><span class="ch-ico">🗣️</span> 英语打卡</h2>
-    <div class="en-row">
-      <label>每日目标(分)</label>
-      <input class="ibase" type="number" id="enGoal" min="0" value="15" style="width:72px">
+    <h2><span class="ch-ico">📚</span> 阅读</h2>
+    <a class="read-open" href="https://weread.qq.com" target="_blank" rel="noopener">📖 打开微信读书 →</a>
+    <div class="read-add">
+      <input class="ibase" id="bookTitle" placeholder="书名" maxlength="60">
+      <input class="ibase" id="bookAuthor" placeholder="作者（可选）" maxlength="40">
     </div>
-    <div class="en-stat">
-      <div class="box"><div class="n" id="enToday">0</div><div class="l">今日已练(分)</div></div>
-      <div class="box"><div class="n" id="enStreak">0</div><div class="l">连续天数</div></div>
+    <div class="read-add">
+      <input class="ibase" id="bookProgress" placeholder="进度，如 第120页 / 60%" maxlength="40">
+      <input class="ibase" id="bookUrl" placeholder="微信读书链接（可选）" maxlength="200">
     </div>
-    <div class="en-row">
-      <input class="ibase" type="number" id="enMin" min="1" placeholder="本次分钟" style="width:92px">
-      <input class="ibase" id="enTopic" placeholder="话题/内容" style="flex:1">
-      <button class="btn-pill" id="enAdd" style="background:var(--purple);padding:9px 16px">记一笔</button>
-    </div>
-    <ul class="en-log" id="enLog"></ul>
-    <div class="note-hint">练口语：<a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT ↗</a> · <a href="https://claude.ai" target="_blank" rel="noopener">Claude ↗</a> · 小红书发练习视频</div>
+    <button class="btn-pill" id="bookAdd" style="background:var(--purple);width:100%;padding:11px">+ 加入书架</button>
+    <ul class="read-list" id="bookList"></ul>
+    <div class="note-hint">微信读书无公开 API，书架与进度在本机手动维护；点「继续阅读」跳转微信读书。</div>
   </div>
 
   <!-- 消费记账 -->
@@ -567,15 +569,13 @@ const LS=(k,v)=>{if(v===undefined)return localStorage.getItem(k)||'';localStorag
 
 /* ===== 今日速览 ===== */
 function updateGlance(){
-  const todos=loadTodos(),en=loadEn(),exp=loadExp();
+  const todos=loadTodos(),books=loadBooks(),exp=loadExp();
   const undone=todos.filter(t=>!t.done).length;
-  const dates=new Set(en.sessions.map(s=>s.date));let streak=0,cur=new Date();
-  while(dates.has(dayKey(cur))){streak++;cur.setDate(cur.getDate()-1);}
   const m=new Date().getMonth(),y=new Date().getFullYear();
   const cost=exp.filter(it=>{const d=new Date(it.ts);return d.getMonth()===m&&d.getFullYear()===y;})
                 .reduce((a,it)=>a+it.amt,0);
   document.getElementById('glTodo').textContent=undone;
-  document.getElementById('glStreak').textContent=streak;
+  document.getElementById('glStreak').textContent=books.length;
   document.getElementById('glCost').textContent='¥'+cost.toFixed(0);
 }
 
@@ -600,33 +600,40 @@ document.getElementById('todoAdd').onclick=()=>{
 };
 document.getElementById('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('todoAdd').click();});
 
-/* ===== 英语打卡 ===== */
-const enKey='amy_english';
-const loadEn=()=>{try{return JSON.parse(LS(enKey))||{goal:15,sessions:[]}}catch(e){return{goal:15,sessions:[]}}};
-const saveEn=o=>LS(enKey,JSON.stringify(o));
-const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-function renderEn(){
-  const o=loadEn();
-  document.getElementById('enGoal').value=o.goal;
-  const today=dayKey(new Date());
-  const todayMin=o.sessions.filter(s=>s.date===today).reduce((a,s)=>a+s.min,0);
-  document.getElementById('enToday').textContent=todayMin;
-  const dates=new Set(o.sessions.map(s=>s.date));let streak=0,cur=new Date();
-  while(dates.has(dayKey(cur))){streak++;cur.setDate(cur.getDate()-1);}
-  document.getElementById('enStreak').textContent=streak;
-  const ul=document.getElementById('enLog');ul.innerHTML='';
-  [...o.sessions].reverse().slice(0,20).forEach((s)=>{
+/* ===== 阅读 ===== */
+const bookKey='amy_reading';
+const loadBooks=()=>{try{return JSON.parse(LS(bookKey))||[]}catch(e){return[]}};
+const saveBooks=a=>LS(bookKey,JSON.stringify(a));
+function bookLink(b){
+  if(b.url&&/^https?:\/\//.test(b.url))return b.url;
+  return 'https://weread.qq.com/web/search/books?keyword='+encodeURIComponent(b.title);
+}
+function renderBooks(){
+  const list=loadBooks(),ul=document.getElementById('bookList');ul.innerHTML='';
+  if(!list.length){ul.innerHTML='<div class="evt-empty">书架还是空的。<br>加一本正在读的书，随时点「继续阅读」跳转微信读书 ✦</div>';return;}
+  list.forEach((b,i)=>{
     const li=document.createElement('li');
-    li.innerHTML=`<span>${s.date.slice(5)} · ${s.topic||'练习'}</span><span>${s.min}分 <span class="x">×</span></span>`;
-    li.querySelector('.x').onclick=()=>{const all=loadEn();all.sessions.splice(all.sessions.findIndex(x=>x===s),1);saveEn(all);renderEn();updateGlance();};
+    li.innerHTML='<div class="bk"><div class="bt"></div><div class="ba"></div><span class="bp"></span></div>'+
+      '<div class="bk-actions"><span class="go">继续阅读 ↗</span><span class="del">×</span></div>';
+    li.querySelector('.bt').textContent=b.title;
+    const author=li.querySelector('.ba');
+    if(b.author){author.textContent=b.author;}else{author.style.display='none';}
+    li.querySelector('.bp').textContent=b.progress||'未记录进度';
+    li.querySelector('.go').onclick=()=>window.open(bookLink(b),'_blank','noopener');
+    li.querySelector('.del').onclick=()=>{const all=loadBooks();all.splice(i,1);saveBooks(all);renderBooks();updateGlance();};
     ul.appendChild(li);
   });
 }
-document.getElementById('enGoal').addEventListener('change',e=>{const o=loadEn();o.goal=+e.target.value||0;saveEn(o);});
-document.getElementById('enAdd').onclick=()=>{
-  const min=+document.getElementById('enMin').value,topic=document.getElementById('enTopic').value.trim();
-  if(!min)return;const o=loadEn();o.sessions.push({date:dayKey(new Date()),min,topic});saveEn(o);
-  document.getElementById('enMin').value='';document.getElementById('enTopic').value='';renderEn();updateGlance();
+document.getElementById('bookAdd').onclick=()=>{
+  const title=document.getElementById('bookTitle').value.trim();
+  if(!title)return;
+  const all=loadBooks();
+  all.unshift({title,author:document.getElementById('bookAuthor').value.trim(),
+    progress:document.getElementById('bookProgress').value.trim(),url:document.getElementById('bookUrl').value.trim()});
+  saveBooks(all);
+  document.getElementById('bookTitle').value='';document.getElementById('bookAuthor').value='';
+  document.getElementById('bookProgress').value='';document.getElementById('bookUrl').value='';
+  renderBooks();updateGlance();
 };
 
 /* ===== 消费记账 ===== */
@@ -653,7 +660,7 @@ document.getElementById('expAdd').onclick=()=>{
 };
 
 /* ===== 初始化 ===== */
-renderTodos();renderEn();renderExp();updateGlance();renderCal();renderEvt();
+renderTodos();renderBooks();renderExp();updateGlance();renderCal();renderEvt();
 </script>
 </body>
 </html>
