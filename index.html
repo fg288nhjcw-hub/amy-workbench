@@ -187,11 +187,22 @@
   .exp-list .del:hover{color:var(--rose)}
 
   /* news */
-  .news-frame{border:1px solid var(--line);border-radius:13px;overflow:hidden;height:390px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.01)}
-  .news-frame iframe{width:100%;height:100%;border:none}
-  .news-bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:12.5px;flex-wrap:wrap}
+  .news-bar{display:flex;gap:10px;align-items:center;margin-bottom:13px;font-size:12.5px;flex-wrap:wrap}
   .news-bar .tag{background:var(--accent-soft);color:var(--accent);border-radius:7px;padding:3px 9px;font-size:10.5px;font-weight:700}
-  .news-note{font-size:11px;color:var(--sub);margin-top:8px}
+  .news-updated{margin-left:auto;color:var(--sub);font-size:11px}
+  .news-box{font-size:13px}
+  .news-loading,.news-err{font-size:12.5px;color:var(--sub);padding:18px 4px;text-align:center;line-height:1.7}
+  .news-sec{margin-bottom:15px}
+  .news-sec:last-child{margin-bottom:0}
+  .news-sec-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-bottom:9px;padding-left:11px;border-left:3px solid var(--blue)}
+  .news-sec.teal .news-sec-h{border-left-color:var(--teal)}
+  .news-sec.purple .news-sec-h{border-left-color:var(--purple)}
+  .news-sec.amber .news-sec-h{border-left-color:var(--amber)}
+  .news-item{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .news-item:last-child{border-bottom:none}
+  .news-item .t{font-weight:700;font-size:13px;line-height:1.45}
+  .news-item .c{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
+  .news-item .e{font-size:11.5px;color:var(--sub);font-style:italic;margin-top:3px;line-height:1.5}
 
   .foot{text-align:center;color:var(--sub);font-size:11px;margin-top:22px;line-height:1.8}
 </style>
@@ -216,7 +227,7 @@
 <!-- ===== Glance ===== -->
 <div class="glance">
   <div class="g todo"><div class="v" id="glTodo">0</div><div class="l">今日待办（未完成）</div></div>
-  <div class="g streak"><div class="v" id="glStreak">0</div><div class="l">口语连续天数</div></div>
+  <div class="g streak"><div class="v" id="glStreak">0</div><div class="l">打卡连续天数</div></div>
   <div class="g cost"><div class="v" id="glCost">¥0</div><div class="l">本月支出</div></div>
 </div>
 
@@ -255,9 +266,9 @@
     <ul class="todo-list" id="todoList"></ul>
   </div>
 
-  <!-- 英语口语练习 -->
+  <!-- 英语打卡 -->
   <div class="card purple">
-    <h2><span class="ch-ico">🗣️</span> 英语口语练习</h2>
+    <h2><span class="ch-ico">🗣️</span> 英语打卡</h2>
     <div class="en-row">
       <label>每日目标(分)</label>
       <input class="ibase" type="number" id="enGoal" min="0" value="15" style="width:72px">
@@ -297,10 +308,11 @@
     <div class="news-bar">
       <span class="tag">自动更新</span>
       <span>每天 09:00 自动生成 · 客服 / CX / AI / BPO 方向</span>
-      <a id="newsOpen" href="#" target="_blank" rel="noopener">在腾讯文档打开 ↗</a>
+      <span id="newsUpdated" class="news-updated"></span>
     </div>
-    <div class="news-frame"><iframe id="newsFrame" src="" loading="lazy"></iframe></div>
-    <div class="news-note">若上方空白（部分浏览器限制嵌入），点右上「在腾讯文档打开」即可看最新一期。</div>
+    <div id="newsBox" class="news-box">
+      <div class="news-loading">正在加载今日资讯…</div>
+    </div>
   </div>
 
 </div>
@@ -311,9 +323,43 @@
 </div>
 
 <script>
-/* ===== 每日资讯：固定文档 URL（自动化每日更新此文档即自动跟随） ===== */
-const NEWS_DOC_URL = "https://docs.qq.com/doc/DYk1oa0hwb0tCa01Q?_fid=bMhkHpoKBkMP";
-(function(){document.getElementById('newsFrame').src=NEWS_DOC_URL;document.getElementById('newsOpen').href=NEWS_DOC_URL;})();
+/* ===== 每日资讯：读取同仓库 news.json，页内直接渲染（同源、秒开、免登录） ===== */
+async function loadNews(){
+  const box=document.getElementById('newsBox');
+  try{
+    const r=await fetch('news.json?_='+Date.now(),{cache:'no-cache'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.updatedAt)document.getElementById('newsUpdated').textContent='更新于 '+d.updatedAt;
+    let html='';
+    (d.sections||[]).forEach(sec=>{
+      html+='<div class="news-sec '+(sec.color||'')+'"><div class="news-sec-h">'+(sec.icon||'📰')+' '+(sec.title||'')+'</div>';
+      (sec.items||[]).forEach(it=>{
+        html+='<div class="news-item"><div class="t"></div>';
+        if(it.cn)html+='<div class="c"></div>';
+        if(it.en)html+='<div class="e"></div>';
+        html+='</div>';
+      });
+      html+='</div>';
+    });
+    box.innerHTML=html||'<div class="news-err">暂无内容</div>';
+    // 用 textContent 注入，避免 HTML 注入
+    const secEls=box.querySelectorAll('.news-sec');
+    (d.sections||[]).forEach((sec,i)=>{
+      const secEl=secEls[i];
+      secEl.querySelector('.news-sec-h').textContent=(sec.icon||'📰')+' '+(sec.title||'');
+      (sec.items||[]).forEach((it,j)=>{
+        const itemEl=secEl.querySelectorAll('.news-item')[j];
+        itemEl.querySelector('.t').textContent=it.title||'';
+        if(it.cn)itemEl.querySelector('.c').textContent=it.cn;
+        if(it.en)itemEl.querySelector('.e').textContent=it.en;
+      });
+    });
+  }catch(err){
+    box.innerHTML='<div class="news-err">资讯加载失败，请确认已联网后刷新页面。</div>';
+  }
+}
+loadNews();
 
 /* ===== 时钟 & 问候 ===== */
 const wk=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
@@ -418,7 +464,7 @@ document.getElementById('todoAdd').onclick=()=>{
 };
 document.getElementById('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('todoAdd').click();});
 
-/* ===== 英语口语练习 ===== */
+/* ===== 英语打卡 ===== */
 const enKey='amy_english';
 const loadEn=()=>{try{return JSON.parse(LS(enKey))||{goal:15,sessions:[]}}catch(e){return{goal:15,sessions:[]}}};
 const saveEn=o=>LS(enKey,JSON.stringify(o));
