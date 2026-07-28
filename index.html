@@ -204,6 +204,21 @@
   .news-item .c{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
   .news-item .e{font-size:11.5px;color:var(--sub);font-style:italic;margin-top:3px;line-height:1.5}
 
+  /* news by date — 可折叠分组 */
+  .news-day{border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:12px;overflow:hidden;background:#fff;transition:box-shadow .25s var(--ease)}
+  .news-day:last-child{margin-bottom:0}
+  .news-day-h{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;
+    background:linear-gradient(135deg,#f4f8ff 0%,#f1fbf8 100%)}
+  .news-day.pending .news-day-h{background:#f5f7fb;cursor:default}
+  .news-day-h .dt{font-weight:800;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .news-day-h .wk{font-size:11.5px;color:var(--sub)}
+  .news-day-h .meta{font-size:11px;color:var(--sub);margin-left:auto}
+  .news-day-h .arrow{font-size:12px;color:var(--sub);margin-left:6px;transition:transform .25s var(--ease)}
+  .news-day.collapsed .arrow{transform:rotate(-90deg)}
+  .news-day.collapsed .news-day-body{display:none}
+  .news-day-body{padding:4px 14px 14px}
+  .news-pending{font-size:12.5px;color:var(--sub);padding:10px 2px;line-height:1.7}
+
   .foot{text-align:center;color:var(--sub);font-size:11px;margin-top:22px;line-height:1.8}
 </style>
 </head>
@@ -324,62 +339,73 @@
 
 <script type="application/json" id="newsEmbed">
 {
-  "date": "2026-07-28",
-  "updatedAt": "2026-07-28 20:15",
-  "sections": [
+  "days": [
     {
-      "color": "blue",
-      "icon": "🤖",
-      "title": "科技前沿 Tech Frontier",
-      "items": [
-        {
-          "title": "Claude Opus 5 发布：\"半价旗舰\"搅动价格带",
-          "cn": "Anthropic 于 7-25 发布 Claude Opus 5，定价 5 美元/百万输入、25 美元/百万输出 token，仅为旗舰 Fable 5 的一半；SWE-bench Verified 达 96.0%。主打\"近旗舰能力、半价\"，切入日常 Agent 部署。",
-          "en": "Claude Opus 5 — near-flagship capability at half the price, reshaping the Agent deployment cost structure."
-        },
-        {
-          "title": "豆包专业版\"办公任务模式\"上线，搭载 Agent 能力",
-          "cn": "字节于 7-25 发布豆包专业版办公任务模式，依托豆包 2.1 Pro，支持操作本地电脑、调用浏览器、启用 Skills 与定时任务，连续包月 68 元/月。",
-          "en": "Doubao Pro's \"office task mode\" brings local-computer-control Agent skills to the mass market."
-        },
-        {
-          "title": "腾讯云发布 AI DLC，面向 Agent 开放 Skills 与 MCP",
-          "cn": "腾讯云于 7-25 发布智能数据湖计算平台 AI DLC，支持 Spark 与 Ray，通过 MCP、Skills 和 Open API 开放能力，数据处理到训练周期缩短 70%。",
-          "en": "Tencent Cloud opens MCP/Skills to Agents via AI DLC — data-to-training cycle cut by 70%."
-        }
-      ]
+      "date": "2026-07-29",
+      "weekday": "周三",
+      "updatedAt": "2026-07-28 20:30",
+      "note": "明日（7/29）09:00 自动生成最新简报（客服 / CX / AI / BPO 方向），打开即更新。"
     },
     {
-      "color": "teal",
-      "icon": "🏢",
-      "title": "行业动态 Industry",
-      "items": [
+      "date": "2026-07-28",
+      "weekday": "周二",
+      "updatedAt": "2026-07-28 20:15",
+      "sections": [
         {
-          "title": "Tech Mahindra 收购巴西 Alyis，270 人团队打通 LATAM 外包",
-          "cn": "印度 IT 服务商 Tech Mahindra 收购 Orange Business 巴西 IT 子公司 Alyis（270 名电信 IT 员工），建立首个 LATAM 运营枢纽，承接全球客服、quote-to-bill 与售后外包。",
-          "en": "Workforce-transfer M&A becomes a fast route into LATAM for global BPO players."
+          "color": "blue",
+          "icon": "🤖",
+          "title": "科技前沿 Tech Frontier",
+          "items": [
+            {
+              "title": "Claude Opus 5 发布：\"半价旗舰\"搅动价格带",
+              "cn": "Anthropic 于 7-25 发布 Claude Opus 5，定价 5 美元/百万输入、25 美元/百万输出 token，仅为旗舰 Fable 5 的一半；SWE-bench Verified 达 96.0%。主打\"近旗舰能力、半价\"，切入日常 Agent 部署。",
+              "en": "Claude Opus 5 — near-flagship capability at half the price, reshaping the Agent deployment cost structure."
+            },
+            {
+              "title": "豆包专业版\"办公任务模式\"上线，搭载 Agent 能力",
+              "cn": "字节于 7-25 发布豆包专业版办公任务模式，依托豆包 2.1 Pro，支持操作本地电脑、调用浏览器、启用 Skills 与定时任务，连续包月 68 元/月。",
+              "en": "Doubao Pro's \"office task mode\" brings local-computer-control Agent skills to the mass market."
+            },
+            {
+              "title": "腾讯云发布 AI DLC，面向 Agent 开放 Skills 与 MCP",
+              "cn": "腾讯云于 7-25 发布智能数据湖计算平台 AI DLC，支持 Spark 与 Ray，通过 MCP、Skills 和 Open API 开放能力，数据处理到训练周期缩短 70%。",
+              "en": "Tencent Cloud opens MCP/Skills to Agents via AI DLC — data-to-training cycle cut by 70%."
+            }
+          ]
         },
         {
-          "title": "日本 e-Guardian 转向\"AI-BPO\"，全员配 Claude Code",
-          "cn": "e-Guardian 完全子公司化 Outsourcing Communications，主推下一代\"AI-BPO\"：从劳动密集转向高附加值、从 flow 型转向 stock 型；已为所有中心员工部署 Claude Code 环境。",
-          "en": "\"Stock-type\" AI-BPO — every interaction compounds AI accuracy, not just headcount."
+          "color": "teal",
+          "icon": "🏢",
+          "title": "行业动态 Industry",
+          "items": [
+            {
+              "title": "Tech Mahindra 收购巴西 Alyis，270 人团队打通 LATAM 外包",
+              "cn": "印度 IT 服务商 Tech Mahindra 收购 Orange Business 巴西 IT 子公司 Alyis（270 名电信 IT 员工），建立首个 LATAM 运营枢纽，承接全球客服、quote-to-bill 与售后外包。",
+              "en": "Workforce-transfer M&A becomes a fast route into LATAM for global BPO players."
+            },
+            {
+              "title": "日本 e-Guardian 转向\"AI-BPO\"，全员配 Claude Code",
+              "cn": "e-Guardian 完全子公司化 Outsourcing Communications，主推下一代\"AI-BPO\"：从劳动密集转向高附加值、从 flow 型转向 stock 型；已为所有中心员工部署 Claude Code 环境。",
+              "en": "\"Stock-type\" AI-BPO — every interaction compounds AI accuracy, not just headcount."
+            },
+            {
+              "title": "Agent 安全缺口：54% 企业已发生 AI Agent 安全事故",
+              "cn": "调研显示超半数企业已遭遇 AI Agent 安全事件，多数 Agent 仍不安全地共享系统凭证——部署速度领先安全管控，带来数据暴露风险。",
+              "en": "54% of enterprises have already had an AI-agent security incident; controls lag deployment."
+            }
+          ]
         },
         {
-          "title": "Agent 安全缺口：54% 企业已发生 AI Agent 安全事故",
-          "cn": "调研显示超半数企业已遭遇 AI Agent 安全事件，多数 Agent 仍不安全地共享系统凭证——部署速度领先安全管控，带来数据暴露风险。",
-          "en": "54% of enterprises have already had an AI-agent security incident; controls lag deployment."
-        }
-      ]
-    },
-    {
-      "color": "amber",
-      "icon": "👁️",
-      "title": "社会观察 Society",
-      "items": [
-        {
-          "title": "2026 CX 趋势全景：从\"自动化\"到\"可被信任的个性化\"",
-          "cn": "多家机构（Renascence / Capita / DAP Consultancy）给出 2026 CX 共识：超个性化成基线、主动式服务替代被动响应、全渠道真正落地、AI 增强人力而非替代。核心张力——用户想要个性化，却仅 39% 信任企业会负责任地使用其数据；透明与控制权是信任缺口的关键。",
-          "en": "The unresolved trust gap in personalization is now the single largest risk in CX at global scale."
+          "color": "amber",
+          "icon": "👁️",
+          "title": "社会观察 Society",
+          "items": [
+            {
+              "title": "2026 CX 趋势全景：从\"自动化\"到\"可被信任的个性化\"",
+              "cn": "多家机构（Renascence / Capita / DAP Consultancy）给出 2026 CX 共识：超个性化成基线、主动式服务替代被动响应、全渠道真正落地、AI 增强人力而非替代。核心张力——用户想要个性化，却仅 39% 信任企业会负责任地使用其数据；透明与控制权是信任缺口的关键。",
+              "en": "The unresolved trust gap in personalization is now the single largest risk in CX at global scale."
+            }
+          ]
         }
       ]
     }
@@ -392,31 +418,67 @@
    本地双击(file://)或离线时 fetch 会被浏览器拦截，回退到内嵌数据，保证始终有内容 ===== */
 function renderNews(d){
   const box=document.getElementById('newsBox');
-  if(d.updatedAt)document.getElementById('newsUpdated').textContent='更新于 '+d.updatedAt;
+  // 兼容旧结构：无 days 数组但有 date 时，包裹成单日
+  const days=Array.isArray(d.days)&&d.days.length?d.days.slice():(d.date?[d]:[]);
+  days.sort((a,b)=>String(b.date).localeCompare(String(a.date))); // 日期倒序：最新在上
+  if(!days.length){box.innerHTML='<div class="news-err">暂无内容</div>';return;}
+  // 显示最新更新时间
+  let latest='';days.forEach(x=>{if(x.updatedAt&&x.updatedAt>latest)latest=x.updatedAt;});
+  if(latest)document.getElementById('newsUpdated').textContent='更新于 '+latest;
+  // 默认展开第一个有内容的日期，其余折叠
+  let openIdx=-1;
+  days.forEach((day,i)=>{if(openIdx<0&&(day.sections||[]).length)openIdx=i;});
+
   let html='';
-  (d.sections||[]).forEach(sec=>{
-    html+='<div class="news-sec '+(sec.color||'')+'"><div class="news-sec-h">'+(sec.icon||'📰')+' '+(sec.title||'')+'</div>';
-    (sec.items||[]).forEach(it=>{
-      html+='<div class="news-item"><div class="t"></div>';
-      if(it.cn)html+='<div class="c"></div>';
-      if(it.en)html+='<div class="e"></div>';
-      html+='</div>';
-    });
-    html+='</div>';
+  days.forEach((day,di)=>{
+    const secs=day.sections||[];
+    const isPending=!secs.length;
+    const itemCount=secs.reduce((a,s)=>a+((s.items||[]).length),0);
+    const meta=isPending?'待更新':(secs.length+' 板块 · '+itemCount+' 条');
+    const collapsed=(openIdx>=0&&di!==openIdx)?' collapsed':'';
+    html+='<div class="news-day'+(isPending?' pending':'')+collapsed+'" data-di="'+di+'">';
+    html+='<div class="news-day-h" onclick="toggleDay(this)">';
+    html+='<span class="dt"></span><span class="wk"></span><span class="meta">'+meta+'</span><span class="arrow">▾</span>';
+    html+='</div><div class="news-day-body">';
+    if(isPending){
+      html+='<div class="news-pending"></div>';
+    }else{
+      secs.forEach((sec,si)=>{
+        html+='<div class="news-sec '+(sec.color||'')+'" data-si="'+si+'"><div class="news-sec-h"></div>';
+        (sec.items||[]).forEach((it,ii)=>{
+          html+='<div class="news-item" data-ii="'+ii+'"><div class="t"></div>';
+          if(it.cn)html+='<div class="c"></div>';
+          if(it.en)html+='<div class="e"></div>';
+          html+='</div>';
+        });
+        html+='</div>';
+      });
+    }
+    html+='</div></div>';
   });
-  box.innerHTML=html||'<div class="news-err">暂无内容</div>';
-  const secEls=box.querySelectorAll('.news-sec');
-  (d.sections||[]).forEach((sec,i)=>{
-    const secEl=secEls[i];
-    secEl.querySelector('.news-sec-h').textContent=(sec.icon||'📰')+' '+(sec.title||'');
-    (sec.items||[]).forEach((it,j)=>{
-      const itemEl=secEl.querySelectorAll('.news-item')[j];
-      itemEl.querySelector('.t').textContent=it.title||'';
-      if(it.cn)itemEl.querySelector('.c').textContent=it.cn;
-      if(it.en)itemEl.querySelector('.e').textContent=it.en;
+  box.innerHTML=html;
+
+  // 用 textContent 填充，防 XSS
+  days.forEach((day,di)=>{
+    const dayEl=box.querySelector('.news-day[data-di="'+di+'"]');
+    dayEl.querySelector('.dt').textContent=(day.date||'').slice(5);
+    if(day.weekday)dayEl.querySelector('.wk').textContent=day.weekday;
+    const secs=day.sections||[];
+    if(!secs.length){dayEl.querySelector('.news-pending').textContent=day.note||'内容生成中…';return;}
+    const secEls=dayEl.querySelectorAll('.news-sec');
+    secs.forEach((sec,si)=>{
+      const secEl=secEls[si];
+      secEl.querySelector('.news-sec-h').textContent=(sec.icon||'📰')+' '+(sec.title||'');
+      (sec.items||[]).forEach((it,ii)=>{
+        const itemEl=secEl.querySelectorAll('.news-item')[ii];
+        itemEl.querySelector('.t').textContent=it.title||'';
+        if(it.cn)itemEl.querySelector('.c').textContent=it.cn;
+        if(it.en)itemEl.querySelector('.e').textContent=it.en;
+      });
     });
   });
 }
+function toggleDay(headerEl){headerEl.parentElement.classList.toggle('collapsed');}
 async function loadNews(){
   try{
     const r=await fetch('news.json?_='+Date.now(),{cache:'no-cache'});
