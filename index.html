@@ -114,17 +114,29 @@
   .cal-wrap{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
   .cal-grid{flex:1;min-width:230px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
   .cal-grid .dow{font-size:11px;color:var(--sub);padding:4px 0;font-weight:600}
-  .cal-grid .day{font-size:13px;padding:8px 0;border-radius:9px;transition:.2s var(--ease)}
-  .cal-grid .day.blank{visibility:hidden}
+  .cal-grid .day{position:relative;font-size:13px;padding:8px 0;border-radius:9px;transition:.2s var(--ease);cursor:pointer}
+  .cal-grid .day.blank{visibility:hidden;cursor:default}
+  .cal-grid .day:not(.blank):active{transform:scale(.94)}
   .cal-grid .day.today{background:linear-gradient(135deg,var(--blue),#6a90ff);color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(79,124,255,.3)}
   .cal-grid .day:not(.today):hover{background:var(--bg)}
   .cal-grid .day.weekend:not(.today){color:var(--rose)}
-  .cal-side{flex:0 0 152px;display:flex;flex-direction:column;gap:10px}
-  .btn-apple{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:13px;border:none;border-radius:13px;
-    background:linear-gradient(135deg,#1d1d1f,#3a3a3c);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;
-    box-shadow:0 6px 16px rgba(0,0,0,.22);transition:.25s var(--ease)}
-  .btn-apple:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)}
-  .cal-tip{font-size:11px;color:var(--sub);line-height:1.55;background:var(--bg);border-radius:11px;padding:9px 11px}
+  .cal-grid .day.sel{outline:2px solid var(--blue);outline-offset:-2px;font-weight:800;background:var(--accent-soft,#eef3ff)}
+  .cal-grid .day.has-event::after{content:"";position:absolute;right:6px;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .cal-grid .day.today.has-event::after{background:#fff}
+  .cal-side{flex:0 0 190px;display:flex;flex-direction:column;gap:9px}
+  .cal-sel-date{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .cal-sel-date small{color:var(--sub);font-weight:600;margin-left:3px}
+  .evt-form{display:flex;gap:6px}
+  .evt-form input{flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:12.5px;outline:none;background:#fff;color:var(--ink);transition:.2s var(--ease)}
+  .evt-form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,124,255,.13)}
+  .evt-form .btn-pill{background:var(--blue);font-size:19px;padding:0 15px}
+  .evt-list{list-style:none;max-height:150px;overflow:auto;font-size:12.5px}
+  .evt-list li{display:flex;align-items:flex-start;gap:7px;padding:7px 2px;border-bottom:1px solid var(--line)}
+  .evt-list li:last-child{border-bottom:none}
+  .evt-list .txt{flex:1;word-break:break-word;line-height:1.45}
+  .evt-list .del{color:var(--sub);cursor:pointer;font-size:17px;line-height:1;padding:0 2px;transition:.2s var(--ease)}
+  .evt-list .del:hover{color:var(--rose)}
+  .evt-empty{font-size:11.5px;color:var(--sub);padding:8px 2px;line-height:1.6}
 
   /* inputs / buttons shared */
   input,select,textarea{font-family:inherit}
@@ -221,7 +233,7 @@
 
   <!-- 日历 -->
   <div class="card span2">
-    <h2><span class="ch-ico">📅</span> 日历 · 苹果自带</h2>
+    <h2><span class="ch-ico">📅</span> 日历</h2>
     <div class="cal-wrap">
       <div>
         <div class="cal-head">
@@ -232,8 +244,12 @@
         <div class="cal-grid" id="calGrid"></div>
       </div>
       <div class="cal-side">
-        <a class="btn-apple" href="https://www.icloud.com/calendar/" target="_blank" rel="noopener">打开苹果日历 ↗</a>
-        <div class="cal-tip">点上方按钮在浏览器打开 iCloud 日历，与 iPhone / Mac 自带日历实时同步。左侧月份网格仅作日期参考。</div>
+        <div class="cal-sel-date" id="calSelDate">—</div>
+        <div class="evt-form">
+          <input id="evtInput" placeholder="加个安排…" maxlength="60">
+          <button class="btn-pill" id="evtAdd">+</button>
+        </div>
+        <ul class="evt-list" id="evtList"></ul>
       </div>
     </div>
   </div>
@@ -332,26 +348,55 @@ setInterval(tick,1000);tick();
   document.getElementById('hello').textContent=`${g}，Amy`;
 })();
 
-/* ===== 迷你月历 ===== */
-let viewY,viewM;
+/* ===== 内置日历（可添加每日安排，数据存本地） ===== */
+const evtKey='amy_events';
+const loadEvt=()=>{try{return JSON.parse(LS(evtKey))||{}}catch(e){return{}}};
+const saveEvt=o=>LS(evtKey,JSON.stringify(o));
+const dk=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+let viewY,viewM,selDate;
 function renderCal(){
   const n=new Date(),tY=n.getFullYear(),tM=n.getMonth(),tD=n.getDate();
-  if(viewY===undefined){viewY=tY;viewM=tM;}
+  if(viewY===undefined){viewY=tY;viewM=tM;selDate=dk(tY,tM,tD);}
   const first=new Date(viewY,viewM,1).getDay(),days=new Date(viewY,viewM+1,0).getDate();
+  const evt=loadEvt();
   document.getElementById('monthTxt').textContent=`${viewY}年 ${viewM+1}月`;
   const g=document.getElementById('calGrid');g.innerHTML='';
   ['日','一','二','三','四','五','六'].forEach(d=>{const e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e);});
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day blank';g.appendChild(e);}
   for(let d=1;d<=days;d++){
+    const k=dk(viewY,viewM,d);
     const e=document.createElement('div');e.className='day';e.textContent=d;
     if(viewY===tY&&viewM===tM&&d===tD)e.classList.add('today');
+    if(k===selDate)e.classList.add('sel');
+    if(evt[k]&&evt[k].length)e.classList.add('has-event');
     if((first+d-1)%7===0||(first+d-1)%7===6)e.classList.add('weekend');
+    e.onclick=()=>selectDay(viewY,viewM,d);
     g.appendChild(e);
   }
 }
+function selectDay(y,m,d){selDate=dk(y,m,d);renderCal();renderEvt();}
+function renderEvt(){
+  const wk=['日','一','二','三','四','五','六'];
+  const [y,m,d]=selDate.split('-').map(Number),dt=new Date(y,m-1,d);
+  document.getElementById('calSelDate').innerHTML=`${m}月${d}日 <small>周${wk[dt.getDay()]}</small>`;
+  const arr=(loadEvt()[selDate])||[];
+  const ul=document.getElementById('evtList');ul.innerHTML='';
+  if(!arr.length){ul.innerHTML='<div class="evt-empty">这一天还没有安排。<br>在上方输入，回车或点「+」即可添加 ✦</div>';return;}
+  arr.forEach((txt,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="txt"></span><span class="del">×</span>`;
+    li.querySelector('.txt').textContent=txt;
+    li.querySelector('.del').onclick=()=>{const o=loadEvt();o[selDate].splice(i,1);if(!o[selDate].length)delete o[selDate];saveEvt(o);renderEvt();renderCal();};
+    ul.appendChild(li);
+  });
+}
 document.getElementById('prevM').onclick=()=>{viewM--;if(viewM<0){viewM=11;viewY--;}renderCal();};
 document.getElementById('nextM').onclick=()=>{viewM++;if(viewM>11){viewM=0;viewY++;}renderCal();};
-renderCal();
+document.getElementById('evtAdd').onclick=()=>{
+  const inp=document.getElementById('evtInput'),v=inp.value.trim();if(!v)return;
+  const o=loadEvt();(o[selDate]=o[selDate]||[]).push(v);saveEvt(o);inp.value='';renderEvt();renderCal();
+};
+document.getElementById('evtInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('evtAdd').click();});
 
 /* ===== localStorage 封装 ===== */
 const LS=(k,v)=>{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);};
@@ -479,7 +524,7 @@ function renderPlaceList(){
 initMap();
 
 /* ===== 初始化 ===== */
-renderTodos();renderEn();renderExp();updateGlance();
+renderTodos();renderEn();renderExp();updateGlance();renderCal();renderEvt();
 </script>
 </body>
 </html>
