@@ -3,8 +3,60 @@
     {
       "date": "2026-07-29",
       "weekday": "周三",
-      "updatedAt": "2026-07-28 20:30",
-      "note": "明日（7/29）09:00 自动生成最新简报（客服 / CX / AI / BPO 方向），打开即更新。"
+      "updatedAt": "2026-07-29 09:04",
+      "sections": [
+        {
+          "color": "blue",
+          "icon": "🤖",
+          "title": "科技前沿 Tech Frontier",
+          "items": [
+            {
+              "title": "GPTBots.ai Audio Agent：SIP+Twilio 打通企业语音客服",
+              "cn": "极光旗下 GPTBots.ai 于 7-23 推出 Audio Agent，通过标准 SIP 协议与 Twilio 对接企业现有电话系统，无需改造 IT 架构即可部署 AI 语音接待与外呼。同步上线 LINE 客服插件 2.0，覆盖东南亚和日本主流即时通讯渠道。",
+              "en": "GPTBots.ai Audio Agent bridges AI voice to enterprise phone systems via SIP+Twilio — zero infrastructure overhaul required."
+            },
+            {
+              "title": "AI 语音 Agent 成本拐点：单次通话 $0.40 vs 人工 $7-12",
+              "cn": "OpenAI 发布 gpt-realtime-2.1 语音模型，p95 延迟降低 25%，处理时间 250-500ms 接近真人对话。AI 语音 Agent 单次通话成本约 $0.40，人工需 $7-12；消费者接受度从 53% 升至 72%。SME 建议从单一重复性通话流程切入。",
+              "en": "AI voice agent cost hits $0.40/call vs $7-12 for humans; 72% consumer acceptance marks the SME adoption inflection point."
+            }
+          ]
+        },
+        {
+          "color": "teal",
+          "icon": "🏢",
+          "title": "行业动态 Industry",
+          "items": [
+            {
+              "title": "合力亿捷完成生成式 AI 服务登记：合规从模型层延伸到应用层",
+              "cn": "北京市网信办发布生成式 AI 服务登记公告，合力亿捷成为首批完成登记的 AI 客服厂商。通过 API 调用已备案大模型的应用须采用登记管理，上线后须公示编号并添加生成合成内容标识。标志 AI 客服从\"功能可用\"走向\"长期可用\"。",
+              "en": "Generative AI service registration extends compliance from model layer to application layer — AI customer service shifts from functional to operationally viable."
+            },
+            {
+              "title": "AI 陪练质培一体化：从\"找错\"到\"精准推课\"闭环",
+              "cn": "中关村科金智能陪练系统覆盖训战考评全流程，核心突破在于质培一体：自动扫描在岗质检数据，发现高频失误后精准推课。管理者满意度提升 18%，资料整理时间减少 60%，成单周期缩短 32%。",
+              "en": "AI coaching closes the quality-training loop — auto-scanning QA data to push targeted training where agents struggle, cutting prep time 60%."
+            },
+            {
+              "title": "呼叫中心工作制度重构：从\"工厂模式\"到\"工作室模式\"",
+              "cn": "传统以 AHT 为核心的\"工厂模式\"导致离职率 40%/年。转型\"工作室模式\"——核心时间+远程弹性、20% 时间参与流程优化——离职率降至 15%，FCR 提升 22%。AI 时代考核从\"接了多少电话\"转向\"解决了多少复杂案例\"+\"AI 知识库贡献度\"，并引入\"情绪缓冲期\"制度。",
+              "en": "Call centers shift from factory mode (40% attrition) to studio mode (15% attrition, +22% FCR) with AI copilot redefining performance metrics."
+            }
+          ]
+        },
+        {
+          "color": "amber",
+          "icon": "👁️",
+          "title": "社会观察 Society",
+          "items": [
+            {
+              "title": "2026 个性化消费调研：93% 因个性化留恋品牌，80% 会忽略不相关消息",
+              "cn": "Attentive 调研 1,050 名消费者：93% 获得个性化体验后更可能继续光顾，73% 收到相关推荐时更可能购买。但 64% 认为品牌消息太通用，80% 会忽略不相关品牌。71% 消费者保护隐私的同时，其中 69% 仍希望品牌学习其习惯——隐私与个性化并非对立，关键在透明度和控制权。",
+              "en": "93% stay loyal with personalization, yet 80% ignore irrelevant brands — privacy-conscious consumers still want personalization with transparency and control."
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2026-07-28",
@@ -62,7 +114,7 @@
           "items": [
             {
               "title": "2026 CX 趋势全景：从\"自动化\"到\"可被信任的个性化\"",
-              "cn": "多家机构（Renascence / Capita / DAP Consultancy）给出 2026 CX 共识：超个性化成基线、主动式服务替代被动响应、全渠道真正落地、AI 增强人力而非替代。核心张力——用户想要个性化，却仅 39% 信任企业会负责任地使用其数据；透明与控制权是信任缺口的关键。",
+              "cn": "多家机构给出 2026 CX 共识：超个性化成基线、主动式服务替代被动响应、全渠道真正落地、AI 增强人力而非替代。核心张力——用户想要个性化，却仅 39% 信任企业会负责任地使用其数据；透明与控制权是信任缺口的关键。",
               "en": "The unresolved trust gap in personalization is now the single largest risk in CX at global scale."
             }
           ]
