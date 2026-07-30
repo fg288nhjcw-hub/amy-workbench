@@ -1,6 +1,59 @@
 {
   "days": [
     {
+      "date": "2026-07-30",
+      "weekday": "周四",
+      "updatedAt": "2026-07-30 09:22",
+      "sections": [
+        {
+          "color": "blue",
+          "icon": "🤖",
+          "title": "科技前沿 Tech Frontier",
+          "items": [
+            {
+              "title": "OpenAI 亲自下场：Presence 企业客服 Agent 上线，75% 来电自主解决",
+              "cn": "OpenAI 于 7-22 发布 Presence，覆盖语音+文字双渠道。在自有客服热线上实测 75% 来电自主解决，Codex 驱动改进循环 10 天内把人工转接率再降 15 个百分点。每个 Agent 只负责一项任务、权限严格隔离。此举把 OpenAI 推到与 Salesforce、Zendesk 等自家模型客户正面竞争的位置。2026 全球 AI 客服市场约 151 亿美元。",
+              "en": "OpenAI's Presence: 75% of calls self-resolved; Codex loop cut handoff 15 pts in 10 days — now competing with its own model customers for enterprise CCaaS."
+            },
+            {
+              "title": "京东\"京小灵\"亮相 WAIC 2026：国内首个 Agent-native 智能客服平台",
+              "cn": "京东推出 Agent-native 智能客服数字员工平台京小灵（JoySupport）。核心区别：从底层架构以自主思考、自主办事为核心，自主决策+任务拆解+跨系统联动+异常纠错均为原生内置。零代码无侵入 3 天上线，双引擎混合架构（Workflow+Agent Loop），运营步骤简化 75%。京东保险食安险上线后转人工率降 50%。",
+              "en": "JD's JoySupport: China's first Agent-native digital-employee platform — autonomous orchestration, zero-code 3-day deployment, 50% lower handoff vs small-model bots."
+            }
+          ]
+        },
+        {
+          "color": "teal",
+          "icon": "🏢",
+          "title": "行业动态 Industry",
+          "items": [
+            {
+              "title": "《AI 拟人化互动服务管理暂行办法》7-15 施行：豆包/千问/元宝同步下线 C 端智能体",
+              "cn": "国内首部 AI 拟人化互动专门法规 7-15 施行。同日豆包、千问下线 C 端自定义智能体，元宝 6-30 已提前下线。关键边界：适用于持续性情感互动服务，智能客服、知识问答等不涉及情感互动的不适用。核心义务：极端情绪干预、依赖弹窗提醒、每 2 小时使用提醒、未成年人虚拟亲密关系禁令、算法备案+年度核验。行业从 C 端情感陪伴转向 B 端任务型智能体。",
+              "en": "China's first AI personification-interaction regulation took effect July 15 — Doubao/Qwen/Yuanbao delisted C-end custom agents; task-oriented enterprise agents are exempt and now the growth lane."
+            },
+            {
+              "title": "Five9 Q2 2026：AI ARR 同比 +68% 至 1.25 亿美元，占订阅收入 13%",
+              "cn": "Five9 总收入 3.05 亿美元（+9%），AI ARR 超 1.25 亿美元（+68%），占订阅收入 13%（去年同期 8%）。AI 增速从 Q4 的 49% 加速到 68%，全年预期超 40%。调整后 EBITDA 利润率 24%，上调全年收入指引至 12.6 亿美元。客户正意识到 AI 能让交互量增长而不按比例增加 OpEx，预算从人力重新分配到软件。",
+              "en": "Five9: AI ARR +68% YoY to $125M (13% of subscription); budget reallocating from headcount to software as AI decouples interaction volume from OpEx."
+            }
+          ]
+        },
+        {
+          "color": "amber",
+          "icon": "👁️",
+          "title": "社会观察 Society",
+          "items": [
+            {
+              "title": "2026 客服人幸福指数报告：78.3 分（同比降 4.8），\"客户理性\"连续五年垫底",
+              "cn": "才博咨询调研 41,025 名客服从业者：幸福指数 78.3 分（−4.8），\"客户理性\"连续五年垫底，近 17% 表示幸福感下降。AI 双向影响：66% 因 AI 辅助幸福感提升，但 40% 产生职业危机感。落实情绪关怀措施的企业员工幸福指数 81.8 分，比无举措企业高 21 分。行业分化：旅游酒店较高，公共服务与银行垫底，首尾差 23 个百分点。",
+              "en": "2026 CS agent wellbeing index drops to 78.3; \"customer rationality\" lowest for 5 straight years — AI boosts 66% but threatens 40%; emotional-care programs close a 21-point gap."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-07-29",
       "weekday": "周三",
       "updatedAt": "2026-07-29 09:04",
