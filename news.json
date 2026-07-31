@@ -1,6 +1,59 @@
 {
   "days": [
     {
+      "date": "2026-07-31",
+      "weekday": "周五",
+      "updatedAt": "2026-07-31 09:22",
+      "sections": [
+        {
+          "color": "blue",
+          "icon": "🤖",
+          "title": "科技前沿 Tech Frontier",
+          "items": [
+            {
+              "title": "Agent 范式跃迁：从\"回答问题\"到\"采取行动解决问题\"，解决率天花板被推高 10-15pp",
+              "cn": "海外 Parahelp 为 Perplexity、Replit 等 AI 原生企业提供端到端客服 Agent——直接采取行动解决问题（如判断退款条件后直接处理），客户流失率为 0。国内网易智企云商 Agent 被王府井、孩子王、中国人寿（海外）等采用。大模型 Agent 与上一代规则机器人代际差异：解决率天花板推高 10-15pp（75%→85-90%）且不牺牲体验、意图识别+人设对齐品牌风格、业务范围从问答延伸到推荐执行交易闭环。AI 客服从\"自动回复\"进化为\"自主办事\"。",
+              "en": "Parahelp's end-to-end agents solve problems, not just answer — 0% churn; LLM agents push resolution ceiling +10-15pp, extending from Q&A to transaction execution."
+            },
+            {
+              "title": "AI 超个性化进入运营化阶段：McKinsey 数据显示 CSAT 可提升 15-20%、成本降 20-30%",
+              "cn": "McKinsey 分析显示 AI\"下一步最佳体验\"可将 CSAT 提升 15-20%、营收增加 5-8%、服务成本降 20-30%。Forrester：转换率+25%、留存率+30%。2026 关键转变：个性化从\"人口统计细分\"进化为\"实时情境决策\"——根据客户当下行为、设备、渠道和意图动态决定下一步最佳行动。核心能力链：实时数据整合→客户画像→生成式 AI 动态内容→对话式 AI→下一步最佳行动引擎→预测性分析。超个性化已从\"实验\"变为\"标配\"。",
+              "en": "McKinsey: AI Next Best Experience lifts CSAT 15-20%, revenue +5-8%, cost -20-30%; personalization shifts from demographic to real-time contextual decisioning — now a baseline."
+            }
+          ]
+        },
+        {
+          "color": "teal",
+          "icon": "🏢",
+          "title": "行业动态 Industry",
+          "items": [
+            {
+              "title": "BPO 头部企业战略投资 AI 客服：一臣科技 5000 万估值入股智简未来，\"AI+BPO\"模式落地",
+              "cn": "华南 BPO 市占率 TOP1 一臣科技（1500 人，服务 100+ 品牌含 10 家世界 500 强，年续签率 95%）以 5000 万估值入股 AI 客服厂商智简未来，获 10% 股权。双方发布智言 AI 客服 3.0\"更会销售/更提效率/更拟人\"，灰度测试转化率+5%。某快消品牌试点中\"传统 AI+智言 AI+人工训练\"协同模式使解决率+30%、转化率+8%、AI 满意度 97%。一臣输出专属 AI 训练师团队，将 SOP、质检、培训体系与 AI 结合，解决 AI 落地难、交付重等 BPO 转型痛点。",
+              "en": "South China's #1 BPO firm invests in AI CS vendor — traditional AI + AI agent + human trainers model lifts resolution +30%, conversion +8%, AI CSAT 97%."
+            },
+            {
+              "title": "李宁、维密集中签约 AI 店小蜜：大促备战从\"全员扑知识库\"到\"AI 消化压力\"",
+              "cn": "李宁、维密等品牌签约淘天 AI 店小蜜。李宁团队此前大促需提前 1-2 周拆解规则、配置关键词；现用活动文档训练 AI 后准备时间缩至 2-3 天，工作量减少六成。大促排队时长接近日常水平。5 月新版高阶版将用户画像、商品理解、导购策略带入会话，主动推荐、计算优惠并推动成交；售后延伸到退差价、挽单、多轮排障。行业价值拷问从\"AI 能不能回答问题\"变为\"AI 能不能带来生意结果\"。",
+              "en": "Li-Ning & Victoria's Secret adopt AI store assistant — promo prep cut 2 weeks to 2-3 days (-60% workload); question shifts from answering questions to driving business outcomes."
+            }
+          ]
+        },
+        {
+          "color": "amber",
+          "icon": "👁️",
+          "title": "社会观察 Society",
+          "items": [
+            {
+              "title": "远程办公\"反内卷实验\"：6 个月日均在线时长 9.2h→7.5h，离职率降 40%",
+              "cn": "远程协作公司 WorkFlow（120 人，12 时区）进行 6 个月\"反内卷实验\"。实验前：78% 员工认为存在隐性加班竞争，63% 为显得忙碌而延长工时，51% 管理层按在线时长判断投入度。措施：透明化目标（公开任务看板但隐藏工作时间）、限制沟通频率、设立内卷举报通道、每月发布反内卷报告。6 个月后：在线时长 9.2h→7.5h，交付周期-18%，离职率-40%，客户满意度历史最高。核心转变：从\"比谁睡更晚\"到\"比谁能在更短时间解决更复杂问题\"。管理者从\"监控者\"转向\"支持者\"。",
+              "en": "A 6-month anti-burnout experiment: online hours 9.2→7.5h, delivery -18%, turnover -40%, CSAT record high — shifting from who sleeps latest to who solves harder problems faster."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-07-30",
       "weekday": "周四",
       "updatedAt": "2026-07-30 09:22",
