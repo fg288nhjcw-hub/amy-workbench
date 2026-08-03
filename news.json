@@ -11,13 +11,13 @@
           "title": "科技前沿 Tech Frontier",
           "items": [
             {
-              "title": "国内首项人机协同客服国标 GB/T 47746—2026 公布：9-1 实施，客服入口须"清晰醒目"，老年人优先分配人工",
-              "cn": "国家市场监督管理总局、国家标准化管理委员会 5-25 发布 GB/T 47746—2026《顾客联络服务 人工与智能客户服务协同要求》，9-1 实施。TCL 实业、中国移动、南方电网等 32 家起草。四大要求：组织保障（网站首页顶部大字"客户服务"降低触达门槛）、职责划分（标准化问题 AI 快速响应、复杂场景优先人工）、人机切换上下文同步不重复陈述、老年群体优先分配人工。另设协同改进机制：定期调查+投诉反馈+闭环改进。标志客服从"功能竞争"进入"体验合规"新阶段。",
+              "title": "国内首项人机协同客服国标 GB/T 47746—2026 公布：9-1 实施，客服入口须\"清晰醒目\"，老年人优先分配人工",
+              "cn": "国家市场监督管理总局、国家标准化管理委员会 5-25 发布 GB/T 47746—2026《顾客联络服务 人工与智能客户服务协同要求》，9-1 实施。TCL 实业、中国移动、南方电网等 32 家起草。四大要求：组织保障（网站首页顶部大字\"客户服务\"降低触达门槛）、职责划分（标准化问题 AI 快速响应、复杂场景优先人工）、人机切换上下文同步不重复陈述、老年群体优先分配人工。另设协同改进机制：定期调查+投诉反馈+闭环改进。标志客服从\"功能竞争\"进入\"体验合规\"新阶段。",
               "en": "China's first human-AI collaborative customer service national standard GB/T 47746—2026 takes effect Sept 1 — mandatory clear service entry on website tops, context sync at handoff, elderly-first human routing."
             },
             {
-              "title": "AI Agent 部署"盈亏临界点"浮出水面：8000 工单/月是自研 vs SaaS 的分水岭",
-              "cn": "Ada Q1 2026 报告：200+ 企业部署中位数 ticket containment 61%，TOP quartile 78%。关键发现：胜出者不是模型更好，而是"周更升级策略"。AI Tinkerers 案例研究：某 B2B SaaS（15K MAU、2400 月工单）11 周部署 LangGraph + Zendesk 自研 Agent，containment 54%、年化节省 4.3 万美元、CSAT 4.1/5.0（人工 4.3）。8000 工单/月是自建 vs Intercom Fin 等 SaaS 的盈亏平衡点；低于此规模自研运营成本吃不满弹性溢价。两个隐性成本：知识库维护 0.25 FTE（不维护 6 个月内 containment 60%→38%）、false resolution 成本 3 倍乘数（48 小时内重开率）。",
+              "title": "AI Agent 部署\"盈亏临界点\"浮出水面：8000 工单/月是自研 vs SaaS 的分水岭",
+              "cn": "Ada Q1 2026 报告：200+ 企业部署中位数 ticket containment 61%，TOP quartile 78%。关键发现：胜出者不是模型更好，而是\"周更升级策略\"。AI Tinkerers 案例研究：某 B2B SaaS（15K MAU、2400 月工单）11 周部署 LangGraph + Zendesk 自研 Agent，containment 54%、年化节省 4.3 万美元、CSAT 4.1/5.0（人工 4.3）。8000 工单/月是自建 vs Intercom Fin 等 SaaS 的盈亏平衡点；低于此规模自研运营成本吃不满弹性溢价。两个隐性成本：知识库维护 0.25 FTE（不维护 6 个月内 containment 60%→38%）、false resolution 成本 3 倍乘数（48 小时内重开率）。",
               "en": "Ada Q1 2026: median 61% containment, top quartile 78% — winners update escalation weekly, not better models; 8K tickets/month is the custom LangGraph vs SaaS break-even."
             }
           ]
@@ -29,17 +29,17 @@
           "items": [
             {
               "title": "Teleperformance H1 2026 财报（7-30 发布）：收入 €48.83 亿微降 1.7%，AI 解决方案双位数增长抵消 Trust & Safety 下滑",
-              "cn": "Teleperformance 公布 2026 上半年业绩：合并收入 €48.83 亿（-1.7% LFL），其中 Q2 €24.5 亿（-1.2% LFL，较 Q1 -2.2% 环比改善）。Core Services H1 €42.2 亿（-1.3% LFL），剔除 Trust & Safety 后 H1 +1.7%、Q2 +2.9%。结构性分化：AI 解决方案双位数增长 + 后台业务中个位数 + 业务结果导向 + 美洲地区回归正增长。结构性下行：Trust & Safety 业务因自动化加速与竞争加剧持续承压，公司已实施"强力缓解措施"预计明年起效；离岸交付继续加速。Q2 美洲 +1.1% LFL、欧洲/MEA/亚太 -2.7% LFL；印度离岸 BPO 持续走强。",
+              "cn": "Teleperformance 公布 2026 上半年业绩：合并收入 €48.83 亿（-1.7% LFL），其中 Q2 €24.5 亿（-1.2% LFL，较 Q1 -2.2% 环比改善）。Core Services H1 €42.2 亿（-1.3% LFL），剔除 Trust & Safety 后 H1 +1.7%、Q2 +2.9%。结构性分化：AI 解决方案双位数增长 + 后台业务中个位数 + 业务结果导向 + 美洲地区回归正增长。结构性下行：Trust & Safety 业务因自动化加速与竞争加剧持续承压，公司已实施\"强力缓解措施\"预计明年起效；离岸交付继续加速。Q2 美洲 +1.1% LFL、欧洲/MEA/亚太 -2.7% LFL；印度离岸 BPO 持续走强。",
               "en": "TP H1 2026: revenue €4.88B (-1.7% LFL); ex-Trust & Safety, Core Services +1.7% LFL — AI solutions double-digit growth offsets safety decline; Americas returned to growth."
             },
             {
               "title": "Helport AI 半年报：营收 +7.7% 至 1770 万美元，AI+BPO+TwinX+HyprX 落地东南亚与拉美",
-              "cn": "Helport AI（NASDAQ:HPAI）公布 2026 上半年（截至 2025-12-31）业绩：营收 $17.7M（+7.7% YoY），AI Assist 月均订阅用户 37,908（+16.8%），毛利持平 $9.1M，运营现金净流入 $5.0M。三大产品线：AI+BPO（AI 驱动工作流+本地化运营交付）、TwinX（一人督导多 AI Agent 的"数字孪生"）、HyprX（复制人类专业能力的数字孪生引擎）。交付网络覆盖菲律宾、墨西哥、泰国、印尼多语种市场。4 月与 QuickCEP 战略合作开发全托管 AI Agent 解决方案，已交付首批全球品牌客户。",
+              "cn": "Helport AI（NASDAQ:HPAI）公布 2026 上半年（截至 2025-12-31）业绩：营收 $17.7M（+7.7% YoY），AI Assist 月均订阅用户 37,908（+16.8%），毛利持平 $9.1M，运营现金净流入 $5.0M。三大产品线：AI+BPO（AI 驱动工作流+本地化运营交付）、TwinX（一人督导多 AI Agent 的\"数字孪生\"）、HyprX（复制人类专业能力的数字孪生引擎）。交付网络覆盖菲律宾、墨西哥、泰国、印尼多语种市场。4 月与 QuickCEP 战略合作开发全托管 AI Agent 解决方案，已交付首批全球品牌客户。",
               "en": "Helport AI (HPAI) H1 FY26: revenue $17.7M (+7.7%); AI+BPO+TwinX+HyprX with delivery hubs in PH/MX/TH/ID — QuickCEP partnership to onboard first global brands."
             },
             {
               "title": "Seel + Shopify 极光计划深度合作：服务 9000+ 独立站，AOV +19%、复购 +31%",
-              "cn": "跨境 AI 售后平台 Seel 在第十届全球跨境电商峰会签约 Shopify 极光计划生态联盟。Seel "AI+售后"四步闭环：商品页 Worry-Free 保障标识→付款后售后确权邮件→7×24 AI 数字员工秒级响应→秒级审核即时赔付。AI 数字员工基于数千万真实售后订单训练，零接入知识库自主解决率 60%、接入后 77%，用户主动致谢率 22%；某无人机品牌美国站上线次日自主解决率 90%。累计数据：9000+ 独立站商家、平均 AOV +19%、转化率 +5~8%、复购率 +31%。服务安克创新、大疆、追觅、Nike 等全球化品牌。",
+              "cn": "跨境 AI 售后平台 Seel 在第十届全球跨境电商峰会签约 Shopify 极光计划生态联盟。Seel \"AI+售后\"四步闭环：商品页 Worry-Free 保障标识→付款后售后确权邮件→7×24 AI 数字员工秒级响应→秒级审核即时赔付。AI 数字员工基于数千万真实售后订单训练，零接入知识库自主解决率 60%、接入后 77%，用户主动致谢率 22%；某无人机品牌美国站上线次日自主解决率 90%。累计数据：9000+ 独立站商家、平均 AOV +19%、转化率 +5~8%、复购率 +31%。服务安克创新、大疆、追觅、Nike 等全球化品牌。",
               "en": "Seel x Shopify Aurora Alliance: 9,000+ indie stores, AOV +19%, conversion +5-8%, repeat +31% — AI workforce handles 60% tickets standalone, 77% with KB, 90% for one drone brand on day 2."
             }
           ]
@@ -50,8 +50,8 @@
           "title": "社会观察 Society",
           "items": [
             {
-              "title": "2026 职场趋势：Z 世代"回办公室潮"反推混合办公成新主流——但要的不是"控制型管理"",
-              "cn": "IWG《2026 全球十大办公趋势报告》+ 纽约联储/哈佛/UVA 联合研究 + Built In 报道共同指向一个反直觉结论：Z 世代比年长一代更愿意回办公室。原因：学习需要——同空间年轻工程师获得 18% 更多 coding 反馈、更多后续提问机会。Gallup 2025-7 调研：Z 世代是唯一对纯远程工作热情最低、最偏好混合的代际。另一面：8,000 人研究显示同一群 Z 世代明确表态"当我掌权时会让所有人远程办公"——他们要的是"选择"而非"地点"。HR 视角：年轻员工对"控制型管理者"投诉激增，调解案例上升，要求"民主化"管理风格。微软（美国 3 天/周）+ 携程（"3+2" 政策覆盖 70% 员工，远程工作日累计 63 万+）成为混合新常态。",
+              "title": "2026 职场趋势：Z 世代\"回办公室潮\"反推混合办公成新主流——但要的不是\"控制型管理\"",
+              "cn": "IWG《2026 全球十大办公趋势报告》+ 纽约联储/哈佛/UVA 联合研究 + Built In 报道共同指向一个反直觉结论：Z 世代比年长一代更愿意回办公室。原因：学习需要——同空间年轻工程师获得 18% 更多 coding 反馈、更多后续提问机会。Gallup 2025-7 调研：Z 世代是唯一对纯远程工作热情最低、最偏好混合的代际。另一面：8,000 人研究显示同一群 Z 世代明确表态\"当我掌权时会让所有人远程办公\"——他们要的是\"选择\"而非\"地点\"。HR 视角：年轻员工对\"控制型管理者\"投诉激增，调解案例上升，要求\"民主化\"管理风格。微软（美国 3 天/周）+ 携程（\"3+2\" 政策覆盖 70% 员工，远程工作日累计 63 万+）成为混合新常态。",
               "en": "Gen Z drives an office revival for mentorship (+18% coding feedback in-person) but plans to allow remote when in charge — they want choice, not location; the demand is for democratic, not controlling, management."
             }
           ]
@@ -69,13 +69,13 @@
           "title": "科技前沿 Tech Frontier",
           "items": [
             {
-              "title": "Agent 范式跃迁：从"回答问题"到"采取行动解决问题"，解决率天花板被推高 10-15pp",
-              "cn": "海外 Parahelp 为 Perplexity、Replit 等 AI 原生企业提供端到端客服 Agent——直接采取行动解决问题（如判断退款条件后直接处理），客户流失率为 0。国内网易智企云商 Agent 被王府井、孩子王、中国人寿（海外）等采用。大模型 Agent 与上一代规则机器人代际差异：解决率天花板推高 10-15pp（75%→85-90%）且不牺牲体验、意图识别+人设对齐品牌风格、业务范围从问答延伸到推荐执行交易闭环。AI 客服从"自动回复"进化为"自主办事"。",
+              "title": "Agent 范式跃迁：从\"回答问题\"到\"采取行动解决问题\"，解决率天花板被推高 10-15pp",
+              "cn": "海外 Parahelp 为 Perplexity、Replit 等 AI 原生企业提供端到端客服 Agent——直接采取行动解决问题（如判断退款条件后直接处理），客户流失率为 0。国内网易智企云商 Agent 被王府井、孩子王、中国人寿（海外）等采用。大模型 Agent 与上一代规则机器人代际差异：解决率天花板推高 10-15pp（75%→85-90%）且不牺牲体验、意图识别+人设对齐品牌风格、业务范围从问答延伸到推荐执行交易闭环。AI 客服从\"自动回复\"进化为\"自主办事\"。",
               "en": "Parahelp's end-to-end agents solve problems, not just answer — 0% churn; LLM agents push resolution ceiling +10-15pp, extending from Q&A to transaction execution."
             },
             {
               "title": "AI 超个性化进入运营化阶段：McKinsey 数据显示 CSAT 可提升 15-20%、成本降 20-30%",
-              "cn": "McKinsey 分析显示 AI"下一步最佳体验"可将 CSAT 提升 15-20%、营收增加 5-8%、服务成本降 20-30%。Forrester：转换率+25%、留存率+30%。2026 关键转变：个性化从"人口统计细分"进化为"实时情境决策"——根据客户当下行为、设备、渠道和意图动态决定下一步最佳行动。核心能力链：实时数据整合→客户画像→生成式 AI 动态内容→对话式 AI→下一步最佳行动引擎→预测性分析。超个性化已从"实验"变为"标配"。",
+              "cn": "McKinsey 分析显示 AI\"下一步最佳体验\"可将 CSAT 提升 15-20%、营收增加 5-8%、服务成本降 20-30%。Forrester：转换率+25%、留存率+30%。2026 关键转变：个性化从\"人口统计细分\"进化为\"实时情境决策\"——根据客户当下行为、设备、渠道和意图动态决定下一步最佳行动。核心能力链：实时数据整合→客户画像→生成式 AI 动态内容→对话式 AI→下一步最佳行动引擎→预测性分析。超个性化已从\"实验\"变为\"标配\"。",
               "en": "McKinsey: AI Next Best Experience lifts CSAT 15-20%, revenue +5-8%, cost -20-30%; personalization shifts from demographic to real-time contextual decisioning — now a baseline."
             }
           ]
@@ -86,13 +86,13 @@
           "title": "行业动态 Industry",
           "items": [
             {
-              "title": "BPO 头部企业战略投资 AI 客服：一臣科技 5000 万估值入股智简未来，"AI+BPO"模式落地",
-              "cn": "华南 BPO 市占率 TOP1 一臣科技（1500 人，服务 100+ 品牌含 10 家世界 500 强，年续签率 95%）以 5000 万估值入股 AI 客服厂商智简未来，获 10% 股权。双方发布智言 AI 客服 3.0"更会销售/更提效率/更拟人"，灰度测试转化率+5%。某快消品牌试点中"传统 AI+智言 AI+人工训练"协同模式使解决率+30%、转化率+8%、AI 满意度 97%。一臣输出专属 AI 训练师团队，将 SOP、质检、培训体系与 AI 结合，解决 AI 落地难、交付重等 BPO 转型痛点。",
+              "title": "BPO 头部企业战略投资 AI 客服：一臣科技 5000 万估值入股智简未来，\"AI+BPO\"模式落地",
+              "cn": "华南 BPO 市占率 TOP1 一臣科技（1500 人，服务 100+ 品牌含 10 家世界 500 强，年续签率 95%）以 5000 万估值入股 AI 客服厂商智简未来，获 10% 股权。双方发布智言 AI 客服 3.0\"更会销售/更提效率/更拟人\"，灰度测试转化率+5%。某快消品牌试点中\"传统 AI+智言 AI+人工训练\"协同模式使解决率+30%、转化率+8%、AI 满意度 97%。一臣输出专属 AI 训练师团队，将 SOP、质检、培训体系与 AI 结合，解决 AI 落地难、交付重等 BPO 转型痛点。",
               "en": "South China's #1 BPO firm invests in AI CS vendor — traditional AI + AI agent + human trainers model lifts resolution +30%, conversion +8%, AI CSAT 97%."
             },
             {
-              "title": "李宁、维密集中签约 AI 店小蜜：大促备战从"全员扑知识库"到"AI 消化压力"",
-              "cn": "李宁、维密等品牌签约淘天 AI 店小蜜。李宁团队此前大促需提前 1-2 周拆解规则、配置关键词；现用活动文档训练 AI 后准备时间缩至 2-3 天，工作量减少六成。大促排队时长接近日常水平。5 月新版高阶版将用户画像、商品理解、导购策略带入会话，主动推荐、计算优惠并推动成交；售后延伸到退差价、挽单、多轮排障。行业价值拷问从"AI 能不能回答问题"变为"AI 能不能带来生意结果"。",
+              "title": "李宁、维密集中签约 AI 店小蜜：大促备战从\"全员扑知识库\"到\"AI 消化压力\"",
+              "cn": "李宁、维密等品牌签约淘天 AI 店小蜜。李宁团队此前大促需提前 1-2 周拆解规则、配置关键词；现用活动文档训练 AI 后准备时间缩至 2-3 天，工作量减少六成。大促排队时长接近日常水平。5 月新版高阶版将用户画像、商品理解、导购策略带入会话，主动推荐、计算优惠并推动成交；售后延伸到退差价、挽单、多轮排障。行业价值拷问从\"AI 能不能回答问题\"变为\"AI 能不能带来生意结果\"。",
               "en": "Li-Ning & Victoria's Secret adopt AI store assistant — promo prep cut 2 weeks to 2-3 days (-60% workload); question shifts from answering questions to driving business outcomes."
             }
           ]
@@ -103,8 +103,8 @@
           "title": "社会观察 Society",
           "items": [
             {
-              "title": "远程办公"反内卷实验"：6 个月日均在线时长 9.2h→7.5h，离职率降 40%",
-              "cn": "远程协作公司 WorkFlow（120 人，12 时区）进行 6 个月"反内卷实验"。实验前：78% 员工认为存在隐性加班竞争，63% 为显得忙碌而延长工时，51% 管理层按在线时长判断投入度。措施：透明化目标（公开任务看板但隐藏工作时间）、限制沟通频率、设立内卷举报通道、每月发布反内卷报告。6 个月后：在线时长 9.2h→7.5h，交付周期-18%，离职率-40%，客户满意度历史最高。核心转变：从"比谁睡更晚"到"比谁能在更短时间解决更复杂问题"。管理者从"监控者"转向"支持者"。",
+              "title": "远程办公\"反内卷实验\"：6 个月日均在线时长 9.2h→7.5h，离职率降 40%",
+              "cn": "远程协作公司 WorkFlow（120 人，12 时区）进行 6 个月\"反内卷实验\"。实验前：78% 员工认为存在隐性加班竞争，63% 为显得忙碌而延长工时，51% 管理层按在线时长判断投入度。措施：透明化目标（公开任务看板但隐藏工作时间）、限制沟通频率、设立内卷举报通道、每月发布反内卷报告。6 个月后：在线时长 9.2h→7.5h，交付周期-18%，离职率-40%，客户满意度历史最高。核心转变：从\"比谁睡更晚\"到\"比谁能在更短时间解决更复杂问题\"。管理者从\"监控者\"转向\"支持者\"。",
               "en": "A 6-month anti-burnout experiment: online hours 9.2→7.5h, delivery -18%, turnover -40%, CSAT record high — shifting from who sleeps latest to who solves harder problems faster."
             }
           ]
@@ -127,7 +127,7 @@
               "en": "OpenAI's Presence: 75% of calls self-resolved; Codex loop cut handoff 15 pts in 10 days — now competing with its own model customers for enterprise CCaaS."
             },
             {
-              "title": "京东"京小灵"亮相 WAIC 2026：国内首个 Agent-native 智能客服平台",
+              "title": "京东\"京小灵\"亮相 WAIC 2026：国内首个 Agent-native 智能客服平台",
               "cn": "京东推出 Agent-native 智能客服数字员工平台京小灵（JoySupport）。核心区别：从底层架构以自主思考、自主办事为核心，自主决策+任务拆解+跨系统联动+异常纠错均为原生内置。零代码无侵入 3 天上线，双引擎混合架构（Workflow+Agent Loop），运营步骤简化 75%。京东保险食安险上线后转人工率降 50%。",
               "en": "JD's JoySupport: China's first Agent-native digital-employee platform — autonomous orchestration, zero-code 3-day deployment, 50% lower handoff vs small-model bots."
             }
@@ -156,8 +156,8 @@
           "title": "社会观察 Society",
           "items": [
             {
-              "title": "2026 客服人幸福指数报告：78.3 分（同比降 4.8），"客户理性"连续五年垫底",
-              "cn": "才博咨询调研 41,025 名客服从业者：幸福指数 78.3 分（−4.8），"客户理性"连续五年垫底，近 17% 表示幸福感下降。AI 双向影响：66% 因 AI 辅助幸福感提升，但 40% 产生职业危机感。落实情绪关怀措施的企业员工幸福指数 81.8 分，比无举措企业高 21 分。行业分化：旅游酒店较高，公共服务与银行垫底，首尾差 23 个百分点。",
+              "title": "2026 客服人幸福指数报告：78.3 分（同比降 4.8），\"客户理性\"连续五年垫底",
+              "cn": "才博咨询调研 41,025 名客服从业者：幸福指数 78.3 分（−4.8），\"客户理性\"连续五年垫底，近 17% 表示幸福感下降。AI 双向影响：66% 因 AI 辅助幸福感提升，但 40% 产生职业危机感。落实情绪关怀措施的企业员工幸福指数 81.8 分，比无举措企业高 21 分。行业分化：旅游酒店较高，公共服务与银行垫底，首尾差 23 个百分点。",
               "en": "2026 CS agent wellbeing index drops to 78.3; \"customer rationality\" lowest for 5 straight years — AI boosts 66% but threatens 40%; emotional-care programs close a 21-point gap."
             }
           ]
@@ -193,17 +193,17 @@
           "items": [
             {
               "title": "合力亿捷完成生成式 AI 服务登记：合规从模型层延伸到应用层",
-              "cn": "北京市网信办发布生成式 AI 服务登记公告，合力亿捷成为首批完成登记的 AI 客服厂商。通过 API 调用已备案大模型的应用须采用登记管理，上线后须公示编号并添加生成合成内容标识。标志 AI 客服从"功能可用"走向"长期可用"。",
+              "cn": "北京市网信办发布生成式 AI 服务登记公告，合力亿捷成为首批完成登记的 AI 客服厂商。通过 API 调用已备案大模型的应用须采用登记管理，上线后须公示编号并添加生成合成内容标识。标志 AI 客服从\"功能可用\"走向\"长期可用\"。",
               "en": "Generative AI service registration extends compliance from model layer to application layer — AI customer service shifts from functional to operationally viable."
             },
             {
-              "title": "AI 陪练质培一体化：从"找错"到"精准推课"闭环",
+              "title": "AI 陪练质培一体化：从\"找错\"到\"精准推课\"闭环",
               "cn": "中关村科金智能陪练系统覆盖训战考评全流程，核心突破在于质培一体：自动扫描在岗质检数据，发现高频失误后精准推课。管理者满意度提升 18%，资料整理时间减少 60%，成单周期缩短 32%。",
               "en": "AI coaching closes the quality-training loop — auto-scanning QA data to push targeted training where agents struggle, cutting prep time 60%."
             },
             {
-              "title": "呼叫中心工作制度重构：从"工厂模式"到"工作室模式"",
-              "cn": "传统以 AHT 为核心的"工厂模式"导致离职率 40%/年。转型"工作室模式"——核心时间+远程弹性、20% 时间参与流程优化——离职率降至 15%，FCR 提升 22%。AI 时代考核从"接了多少电话"转向"解决了多少复杂案例"+"AI 知识库贡献度"，并引入"情绪缓冲期"制度。",
+              "title": "呼叫中心工作制度重构：从\"工厂模式\"到\"工作室模式\"",
+              "cn": "传统以 AHT 为核心的\"工厂模式\"导致离职率 40%/年。转型\"工作室模式\"——核心时间+远程弹性、20% 时间参与流程优化——离职率降至 15%，FCR 提升 22%。AI 时代考核从\"接了多少电话\"转向\"解决了多少复杂案例\"+\"AI 知识库贡献度\"，并引入\"情绪缓冲期\"制度。",
               "en": "Call centers shift from factory mode (40% attrition) to studio mode (15% attrition, +22% FCR) with AI copilot redefining performance metrics."
             }
           ]
@@ -233,12 +233,12 @@
           "title": "科技前沿 Tech Frontier",
           "items": [
             {
-              "title": "Claude Opus 5 发布："半价旗舰"搅动价格带",
-              "cn": "Anthropic 于 7-25 发布 Claude Opus 5，定价 5 美元/百万输入、25 美元/百万输出 token，仅为旗舰 Fable 5 的一半；SWE-bench Verified 达 96.0%。主打"近旗舰能力、半价"，切入日常 Agent 部署。",
+              "title": "Claude Opus 5 发布：\"半价旗舰\"搅动价格带",
+              "cn": "Anthropic 于 7-25 发布 Claude Opus 5，定价 5 美元/百万输入、25 美元/百万输出 token，仅为旗舰 Fable 5 的一半；SWE-bench Verified 达 96.0%。主打\"近旗舰能力、半价\"，切入日常 Agent 部署。",
               "en": "Claude Opus 5 — near-flagship capability at half the price, reshaping the Agent deployment cost structure."
             },
             {
-              "title": "豆包专业版"办公任务模式"上线，搭载 Agent 能力",
+              "title": "豆包专业版\"办公任务模式\"上线，搭载 Agent 能力",
               "cn": "字节于 7-25 发布豆包专业版办公任务模式，依托豆包 2.1 Pro，支持操作本地电脑、调用浏览器、启用 Skills 与定时任务，连续包月 68 元/月。",
               "en": "Doubao Pro's \"office task mode\" brings local-computer-control Agent skills to the mass market."
             },
@@ -260,8 +260,8 @@
               "en": "Workforce-transfer M&A becomes a fast route into LATAM for global BPO players."
             },
             {
-              "title": "日本 e-Guardian 转向"AI-BPO"，全员配 Claude Code",
-              "cn": "e-Guardian 完全子公司化 Outsourcing Communications，主推下一代"AI-BPO"：从劳动密集转向高附加值、从 flow 型转向 stock 型；已为所有中心员工部署 Claude Code 环境。",
+              "title": "日本 e-Guardian 转向\"AI-BPO\"，全员配 Claude Code",
+              "cn": "e-Guardian 完全子公司化 Outsourcing Communications，主推下一代\"AI-BPO\"：从劳动密集转向高附加值、从 flow 型转向 stock 型；已为所有中心员工部署 Claude Code 环境。",
               "en": "\"Stock-type\" AI-BPO — every interaction compounds AI accuracy, not just headcount."
             },
             {
@@ -277,7 +277,7 @@
           "title": "社会观察 Society",
           "items": [
             {
-              "title": "2026 CX 趋势全景：从"自动化"到"可被信任的个性化"",
+              "title": "2026 CX 趋势全景：从\"自动化\"到\"可被信任的个性化\"",
               "cn": "多家机构给出 2026 CX 共识：超个性化成基线、主动式服务替代被动响应、全渠道真正落地、AI 增强人力而非替代。核心张力——用户想要个性化，却仅 39% 信任企业会负责任地使用其数据；透明与控制权是信任缺口的关键。",
               "en": "The unresolved trust gap in personalization is now the single largest risk in CX at global scale."
             }
